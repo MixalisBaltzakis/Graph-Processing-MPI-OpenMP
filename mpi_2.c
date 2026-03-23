@@ -174,9 +174,6 @@ int main(int argc, char *argv[]) {
     const char *dataset_name = argv[1];
     double t0=wall_time();
     
-    
-    
-    //load the graph and print the biggest number of neighbors  that a node has
     CSCMatrix *G = load_problem_parallel(my_rank, procnum, dataset_name);
     
     if (G == NULL) {
@@ -237,7 +234,7 @@ int main(int argc, char *argv[]) {
         #pragma omp single
         {    
             communicating_after_iterations++;
-            if(communicating_after_iterations == 10){
+            if(communicating_after_iterations == 2){
                 communicating_after_iterations = 0;
                 MPI_Allgatherv(MPI_IN_PLACE, 0, MPI_DATATYPE_NULL,  labels, recvcounts, rdispls, MPI_INT, MPI_COMM_WORLD);
             }   
@@ -277,19 +274,17 @@ int main(int argc, char *argv[]) {
                     min_val = nei_label;
                 }
             }                                
-                //labels_check[j] = labels[workers_node];
             
                 labels[workers_node] = min_val;
 
         }    
                     
-        // Check if finished i have to change this for sure because it checks only if one process has ended
         bool changed = false;
 
         #pragma omp single      
         {    
             checking_after_iterations++;
-            if(checking_after_iterations == 20) {
+            if(checking_after_iterations == 10) {
                         
                 checking_after_iterations = 0;
                 for (int j = 0; j < local_node_number; ++j) {
