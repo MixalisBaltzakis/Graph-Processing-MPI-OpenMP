@@ -234,7 +234,7 @@ int main(int argc, char *argv[]) {
         #pragma omp single
         {    
             communicating_after_iterations++;
-            if(communicating_after_iterations == 2){
+            if(communicating_after_iterations == 10){
                 communicating_after_iterations = 0;
                 MPI_Allgatherv(MPI_IN_PLACE, 0, MPI_DATATYPE_NULL,  labels, recvcounts, rdispls, MPI_INT, MPI_COMM_WORLD);
             }   
@@ -284,7 +284,7 @@ int main(int argc, char *argv[]) {
         #pragma omp single      
         {    
             checking_after_iterations++;
-            if(checking_after_iterations == 10) {
+            if(checking_after_iterations == 20) {
                         
                 checking_after_iterations = 0;
                 for (int j = 0; j < local_node_number; ++j) {
